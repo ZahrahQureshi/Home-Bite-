@@ -1,0 +1,656 @@
+[
+  {
+    "name": "Savitri Devi",
+    "location": "PCMC Pune",
+    "verified": true,
+    "profileImage": "/images/savitri.jpg",
+    "hygieneScore": 95,
+    "meals": {
+      "Veg": [
+        {"name": "Paneer Butter Masala", "price": 120, "portion": "1 serving", "calories": 350},
+        {"name": "Mixed Vegetable Sabzi", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Palak Paneer", "price": 110, "portion": "1 serving", "calories": 300},
+        {"name": "Aloo Gobi", "price": 70, "portion": "1 serving", "calories": 220}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450},
+        {"name": "Egg Bhurji", "price": 90, "portion": "1 serving", "calories": 250},
+        {"name": "Mutton Keema", "price": 180, "portion": "1 serving", "calories": 500}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300},
+        {"name": "Fried Rice", "price": 90, "portion": "1 box", "calories": 320},
+        {"name": "Jeera Rice + Dal", "price": 95, "portion": "1 box", "calories": 280}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250},
+        {"name": "3 Chapati + Dal", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220},
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Gulab Jamun", "price": 30, "portion": "2 pieces", "calories": 200},
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T10:05:00Z"
+  },
+  {
+    "name": "Radha Devi",
+    "location": "PCMC Pune",
+    "verified": true,
+    "profileImage": "/images/radha.jpg",
+    "hygieneScore": 92,
+    "meals": {
+      "Veg": [
+        {"name": "Bhindi Masala", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Chole", "price": 90, "portion": "1 serving", "calories": 300},
+        {"name": "Baingan Bharta", "price": 85, "portion": "1 serving", "calories": 260},
+        {"name": "Paneer Tikka Masala", "price": 120, "portion": "1 serving", "calories": 350}
+      ],
+      "Non-Veg": [
+        {"name": "Egg Curry", "price": 95, "portion": "1 serving", "calories": 250},
+        {"name": "Chicken Fry", "price": 150, "portion": "1 serving", "calories": 400},
+        {"name": "Mutton Curry", "price": 180, "portion": "1 serving", "calories": 500}
+      ],
+      "Rice Box": [
+        {"name": "Veg Biryani", "price": 120, "portion": "1 box", "calories": 350},
+        {"name": "Tomato Rice", "price": 100, "portion": "1 box", "calories": 300},
+        {"name": "Lemon Rice", "price": 90, "portion": "1 box", "calories": 280}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Dal Fry", "price": 50, "portion": "1 box", "calories": 250},
+        {"name": "3 Chapati + Sabzi", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Vegetable Khichdi", "price": 80, "portion": "1 serving", "calories": 220},
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Rasgulla", "price": 30, "portion": "2 pieces", "calories": 180},
+        {"name": "Kaju Katli", "price": 50, "portion": "2 pieces", "calories": 220}
+      ],
+      "Extras": [
+        {"name": "Pickle", "price": 10, "portion": "1 small jar", "calories": 20},
+        {"name": "Curd", "price": 20, "portion": "100ml", "calories": 60}
+      ]
+    },
+    "createdAt": "2025-10-05T10:10:00Z"
+  },
+  {
+    "name": "Sita Devi",
+    "location": "PCMC Pune",
+    "verified": true,
+    "profileImage": "/images/sita.jpg",
+    "hygieneScore": 90,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Mutter", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Veg Kofta", "price": 110, "portion": "1 serving", "calories": 300},
+        {"name": "Capsicum Potato Sabzi", "price": 70, "portion": "1 serving", "calories": 220}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450},
+        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Rice Box": [
+        {"name": "Veg Fried Rice", "price": 90, "portion": "1 box", "calories": 320},
+        {"name": "Jeera Rice + Dal", "price": 95, "portion": "1 box", "calories": 280}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100},
+        {"name": "Barfi", "price": 25, "portion": "1 piece", "calories": 120}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50}
+      ]
+    },
+    "createdAt": "2025-10-05T10:15:00Z"
+  },
+  {
+    "name": "Gauri Bai",
+    "location": "PCMC Pune",
+    "verified": true,
+    "profileImage": "/images/gauri.jpg",
+    "hygieneScore": 93,
+    "meals": {
+      "Veg": [
+        {"name": "Mix Veg Curry", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Tikka", "price": 120, "portion": "1 serving", "calories": 350}
+      ],
+      "Non-Veg": [
+        {"name": "Mutton Curry", "price": 180, "portion": "1 serving", "calories": 500},
+        {"name": "Egg Bhurji", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Gulab Jamun", "price": 30, "portion": "2 pieces", "calories": 200}
+      ],
+      "Extras": [
+        {"name": "Pickle", "price": 10, "portion": "1 small jar", "calories": 20}
+      ]
+    },
+    "createdAt": "2025-10-05T10:20:00Z"
+  },
+  {
+    "name": "Meena Devi",
+    "location": "PCMC Pune",
+    "verified": true,
+    "profileImage": "/images/meena.jpg",
+    "hygieneScore": 91,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Palak", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Bhurji", "price": 110, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450}
+      ],
+      "Rice Box": [
+        {"name": "Vegetable Biryani", "price": 120, "portion": "1 box", "calories": 350}
+      ],
+      "Chapati Box": [
+        {"name": "3 Chapati + Dal", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T10:25:00Z"
+  },
+  {
+    "name": "Kavita Bai",
+    "location": "PCMC Pune",
+    "verified": true,
+    "profileImage": "/images/kavita.jpg",
+    "hygieneScore": 94,
+    "meals": {
+      "Veg": [
+        {"name": "Mixed Veg Sabzi", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Masala", "price": 120, "portion": "1 serving", "calories": 350}
+      ],
+      "Non-Veg": [
+        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250},
+        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Barfi", "price": 25, "portion": "1 piece", "calories": 120}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50}
+      ]
+    },
+    "createdAt": "2025-10-05T10:30:00Z"
+  },
+  [
+  {
+    "name": "Radha Bai",
+    "location": "Aundh Pune",
+    "verified": true,
+    "profileImage": "/images/radha_bai.jpg",
+    "hygieneScore": 94,
+    "meals": {
+      "Veg": [
+        {"name": "Paneer Masala", "price": 120, "portion": "1 serving", "calories": 350},
+        {"name": "Aloo Gobi", "price": 70, "portion": "1 serving", "calories": 220},
+        {"name": "Mix Veg Curry", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Palak Paneer", "price": 110, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450},
+        {"name": "Egg Bhurji", "price": 90, "portion": "1 serving", "calories": 250},
+        {"name": "Mutton Keema", "price": 180, "portion": "1 serving", "calories": 500}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300},
+        {"name": "Jeera Rice + Dal", "price": 95, "portion": "1 box", "calories": 280},
+        {"name": "Fried Rice", "price": 90, "portion": "1 box", "calories": 320}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250},
+        {"name": "3 Chapati + Dal", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220},
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Gulab Jamun", "price": 30, "portion": "2 pieces", "calories": 200},
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T11:00:00Z"
+  },
+  {
+    "name": "Shanti Aunty",
+    "location": "Aundh Pune",
+    "verified": true,
+    "profileImage": "/images/shanti_aunty.jpg",
+    "hygieneScore": 92,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Matar", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Baingan Bharta", "price": 85, "portion": "1 serving", "calories": 260},
+        {"name": "Chole", "price": 90, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450},
+        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Rice Box": [
+        {"name": "Veg Biryani", "price": 120, "portion": "1 box", "calories": 350},
+        {"name": "Tomato Rice", "price": 100, "portion": "1 box", "calories": 300}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Vegetable Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Rasgulla", "price": 30, "portion": "2 pieces", "calories": 180}
+      ],
+      "Extras": [
+        {"name": "Pickle", "price": 10, "portion": "1 small jar", "calories": 20},
+        {"name": "Curd", "price": 20, "portion": "100ml", "calories": 60}
+      ]
+    },
+    "createdAt": "2025-10-05T11:05:00Z"
+  },
+  {
+    "name": "Kamala Devi",
+    "location": "Aundh Pune",
+    "verified": true,
+    "profileImage": "/images/kamala.jpg",
+    "hygieneScore": 91,
+    "meals": {
+      "Veg": [
+        {"name": "Paneer Bhurji", "price": 110, "portion": "1 serving", "calories": 300},
+        {"name": "Mix Veg Sabzi", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Palak Paneer", "price": 110, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Mutton Curry", "price": 180, "portion": "1 serving", "calories": 500},
+        {"name": "Egg Bhurji", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Rice Box": [
+        {"name": "Jeera Rice + Dal", "price": 95, "portion": "1 box", "calories": 280},
+        {"name": "Veg Fried Rice", "price": 90, "portion": "1 box", "calories": 320}
+      ],
+      "Chapati Box": [
+        {"name": "3 Chapati + Sabzi", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100},
+        {"name": "Barfi", "price": 25, "portion": "1 piece", "calories": 120}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T11:10:00Z"
+  },
+  {
+    "name": "Geeta Bai",
+    "location": "Aundh Pune",
+    "verified": true,
+    "profileImage": "/images/geeta.jpg",
+    "hygieneScore": 93,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Gobi", "price": 70, "portion": "1 serving", "calories": 220},
+        {"name": "Bhindi Masala", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Butter Masala", "price": 120, "portion": "1 serving", "calories": 350}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300},
+        {"name": "Fried Rice", "price": 90, "portion": "1 box", "calories": 320}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Dal", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Gulab Jamun", "price": 30, "portion": "2 pieces", "calories": 200}
+      ],
+      "Extras": [
+        {"name": "Pickle", "price": 10, "portion": "1 small jar", "calories": 20}
+      ]
+    },
+    "createdAt": "2025-10-05T11:15:00Z"
+  },
+  {
+    "name": "Seema Aunty",
+    "location": "Aundh Pune",
+    "verified": true,
+    "profileImage": "/images/seema.jpg",
+    "hygieneScore": 90,
+    "meals": {
+      "Veg": [
+        {"name": "Mix Veg Curry", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Tikka Masala", "price": 120, "portion": "1 serving", "calories": 350}
+      ],
+      "Non-Veg": [
+        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250},
+        {"name": "Chicken Fry", "price": 150, "portion": "1 serving", "calories": 400}
+      ],
+      "Rice Box": [
+        {"name": "Tomato Rice", "price": 100, "portion": "1 box", "calories": 300}
+      ],
+      "Chapati Box": [
+        {"name": "3 Chapati + Sabzi", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Vegetable Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T11:20:00Z"
+  },
+  {
+    "name": "Sunita Bai",
+    "location": "Aundh Pune",
+    "verified": true,
+    "profileImage": "/images/sunita.jpg",
+    "hygieneScore": 92,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Palak", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Bhurji", "price": 110, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Mutton Curry", "price": 180, "portion": "1 serving", "calories": 500},
+        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450}
+      ],
+      "Rice Box": [
+        {"name": "Veg Biryani", "price": 120, "portion": "1 box", "calories": 350}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Barfi", "price": 25, "portion": "1 piece", "calories": 120}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50}
+      ]
+    },
+    "createdAt": "2025-10-05T11:25:00Z"
+  }
+],
+
+[
+  {
+    "name": "Laxmi Devi",
+    "location": "Kothrud Pune",
+    "verified": true,
+    "profileImage": "/images/laxmi.jpg",
+    "hygieneScore": 95,
+    "meals": {
+      "Veg": [
+        {"name": "Paneer Butter Masala", "price": 120, "portion": "1 serving", "calories": 350},
+        {"name": "Aloo Gobi", "price": 70, "portion": "1 serving", "calories": 220},
+        {"name": "Mix Veg Curry", "price": 80, "portion": "1 serving", "calories": 250}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450},
+        {"name": "Egg Bhurji", "price": 90, "portion": "1 serving", "calories": 250},
+        {"name": "Mutton Keema", "price": 180, "portion": "1 serving", "calories": 500}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300},
+        {"name": "Jeera Rice + Dal", "price": 95, "portion": "1 box", "calories": 280}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250},
+        {"name": "3 Chapati + Dal", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220},
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Gulab Jamun", "price": 30, "portion": "2 pieces", "calories": 200},
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T12:00:00Z"
+  },
+  {
+    "name": "Sangeeta Bai",
+    "location": "Kothrud Pune",
+    "verified": true,
+    "profileImage": "/images/sangeeta.jpg",
+    "hygieneScore": 92,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Matar", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Baingan Bharta", "price": 85, "portion": "1 serving", "calories": 260},
+        {"name": "Chole", "price": 90, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450},
+        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Rice Box": [
+        {"name": "Veg Biryani", "price": 120, "portion": "1 box", "calories": 350},
+        {"name": "Tomato Rice", "price": 100, "portion": "1 box", "calories": 300}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Vegetable Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Rasgulla", "price": 30, "portion": "2 pieces", "calories": 180}
+      ],
+      "Extras": [
+        {"name": "Pickle", "price": 10, "portion": "1 small jar", "calories": 20},
+        {"name": "Curd", "price": 20, "portion": "100ml", "calories": 60}
+      ]
+    },
+    "createdAt": "2025-10-05T12:05:00Z"
+  },
+  {
+    "name": "Jyoti Bai",
+    "location": "Kothrud Pune",
+    "verified": true,
+    "profileImage": "/images/jyoti.jpg",
+    "hygieneScore": 91,
+    "meals": {
+      "Veg": [
+        {"name": "Paneer Bhurji", "price": 110, "portion": "1 serving", "calories": 300},
+        {"name": "Mix Veg Sabzi", "price": 80, "portion": "1 serving", "calories": 250}
+      ],
+      "Non-Veg": [
+        {"name": "Mutton Curry", "price": 180, "portion": "1 serving", "calories": 500},
+        {"name": "Egg Bhurji", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Rice Box": [
+        {"name": "Jeera Rice + Dal", "price": 95, "portion": "1 box", "calories": 280}
+      ],
+      "Chapati Box": [
+        {"name": "3 Chapati + Sabzi", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Moong Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100},
+        {"name": "Barfi", "price": 25, "portion": "1 piece", "calories": 120}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T12:10:00Z"
+  },
+  {
+    "name": "Anita Devi",
+    "location": "Kothrud Pune",
+    "verified": true,
+    "profileImage": "/images/anita.jpg",
+    "hygieneScore": 93,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Gobi", "price": 70, "portion": "1 serving", "calories": 220},
+        {"name": "Bhindi Masala", "price": 80, "portion": "1 serving", "calories": 250}
+      ],
+      "Non-Veg": [
+        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450}
+      ],
+      "Rice Box": [
+        {"name": "Veg Pulao", "price": 100, "portion": "1 box", "calories": 300},
+        {"name": "Fried Rice", "price": 90, "portion": "1 box", "calories": 320}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Dal", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Gulab Jamun", "price": 30, "portion": "2 pieces", "calories": 200}
+      ],
+      "Extras": [
+        {"name": "Pickle", "price": 10, "portion": "1 small jar", "calories": 20}
+      ]
+    },
+    "createdAt": "2025-10-05T12:15:00Z"
+  },
+  {
+    "name": "Rekha Bai",
+    "location": "Kothrud Pune",
+    "verified": true,
+    "profileImage": "/images/rekha.jpg",
+    "hygieneScore": 90,
+    "meals": {
+      "Veg": [
+        {"name": "Mix Veg Curry", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Tikka Masala", "price": 120, "portion": "1 serving", "calories": 350}
+      ],
+      "Non-Veg": [
+        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250},
+        {"name": "Chicken Fry", "price": 150, "portion": "1 serving", "calories": 400}
+      ],
+      "Rice Box": [
+        {"name": "Tomato Rice", "price": 100, "portion": "1 box", "calories": 300}
+      ],
+      "Chapati Box": [
+        {"name": "3 Chapati + Sabzi", "price": 60, "portion": "1 box", "calories": 300}
+      ],
+      "Khichdi": [
+        {"name": "Vegetable Khichdi", "price": 80, "portion": "1 serving", "calories": 220}
+      ],
+      "Sweets": [
+        {"name": "Ladoo", "price": 20, "portion": "1 piece", "calories": 100}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50},
+        {"name": "Salad", "price": 15, "portion": "1 serving", "calories": 30}
+      ]
+    },
+    "createdAt": "2025-10-05T12:20:00Z"
+  },
+  {
+    "name": "Vandana Bai",
+    "location": "Kothrud Pune",
+    "verified": true,
+    "profileImage": "/images/vandana.jpg",
+    "hygieneScore": 92,
+    "meals": {
+      "Veg": [
+        {"name": "Aloo Palak", "price": 80, "portion": "1 serving", "calories": 250},
+        {"name": "Paneer Bhurji", "price": 110, "portion": "1 serving", "calories": 300}
+      ],
+      "Non-Veg": [
+        {"name": "Mutton Curry", "price": 180, "portion": "1 serving", "calories": 500},
+        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450}
+      ],
+      "Rice Box": [
+        {"name": "Veg Biryani", "price": 120, "portion": "1 box", "calories": 350}
+      ],
+      "Chapati Box": [
+        {"name": "2 Chapati + Sabzi", "price": 50, "portion": "1 box", "calories": 250}
+      ],
+      "Khichdi": [
+        {"name": "Masala Khichdi", "price": 90, "portion": "1 serving", "calories": 250}
+      ],
+      "Sweets": [
+        {"name": "Barfi", "price": 25, "portion": "1 piece", "calories": 120}
+      ],
+      "Extras": [
+        {"name": "Papad", "price": 5, "portion": "1 piece", "calories": 50}
+      ]
+    },
+    "createdAt": "2025-10-05T12:25:00Z"
+  }
+]
+
+
+
+]

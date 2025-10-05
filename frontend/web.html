@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeBite - Fresh Food Delivery</title>
+    <meta name="description" content="Find fresh, homely meals from verified cooks around your location">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+            background-image: url('https://tse2.mm.bing.net/th/id/OIP.Tk2fv2cTDoLkkcldeKuQ3QHaEK?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #8BC34A 0%, #689F38 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 0.8s ease-in-out 4s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .splash-logo {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: zoomBounce 1.2s ease-in-out;
+        }
+
+        @keyframes zoomBounce {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .splash-title {
+            font-size: 4rem;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            animation: slideUp 0.8s ease-out 0.5s backwards;
+            letter-spacing: 2px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .splash-welcome {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.95);
+            animation: fadeInText 1s ease-out 1.5s backwards;
+            font-style: italic;
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .splash-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 1rem;
+            animation: fadeInText 1s ease-out 2s backwards;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 2rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in-out 4.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8BC34A;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #8BC34A;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            min-height: 70vh;
+        }
+
+        .floating-item {
+            position: absolute;
+            animation: float 3s ease-in-out infinite;
+            font-size: 2rem;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .item-1 { top: 10%; right: 15%; animation-delay: 0s; }
+        .item-2 { top: 30%; right: 5%; animation-delay: 0.5s; }
+        .item-3 { top: 50%; right: 10%; animation-delay: 1s; }
+        .item-4 { top: 70%; right: 20%; animation-delay: 1.5s; }
+        .item-5 { bottom: 10%; right: 8%; animation-delay: 2s; }
+
+        .hero-left h1 {
+            font-size: 3.5rem;
+            color: #2d2d2d;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero-quote {
+            font-size: 1.4rem;
+            color: #8BC34A;
+            font-style: italic;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-left: 4px solid #8BC34A;
+            background: rgba(139, 195, 74, 0.1);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: #8BC34A;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139, 195, 74, 0.3);
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .btn-primary:hover {
+            background: #689F38;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 195, 74, 0.4);
+        }
+
+        .hero-right {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-slideshow {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        /* Nutrition Section */
+        .nutrition-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .nutrition-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+
+        .nutrition-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .nutrition-title {
+            font-size: 1.8rem;
+            color: #2d2d2d;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .nutrition-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .nutrition-item:last-child {
+            border-bottom: none;
+        }
+
+        .nutrition-item h4 {
+            font-size: 1.3rem;
+            color: #8BC34A;
+            margin-bottom: 0.5rem;
+        }
+
+        .nutrition-item p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .about-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .about-content p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            font-style: italic;
+        }
+
+        .about-highlight {
+            background: #f0f8e8;
+            padding: 2rem;
+            border-left: 4px solid #8BC34A;
+            margin: 2rem 0;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #333;
+        }
+
+        /* Cooks Section */
+        .cooks-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            color: #2d2d2d;
+            margin-bottom: 3rem;
+            font-weight: bold;
+        }
+
+        .cooks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cook-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .cook-card:hover {
+            border-color: #8BC34A;
+            box-shadow: 0 8px 20px rgba(139, 195, 74, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .cook-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .cook-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d2d2d;
+            margin-bottom: 0.5rem;
+        }
+
+        .verified {
+            color: #4caf50;
+        }
+
+        .cook-location {
+            color: #666;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        .cook-specialty {
+            color: #8BC34A;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .cook-description {
+            color: #666;
+            font-size: 1rem;
+            margin: 1rem 0;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .btn-view-menu {
+            width: 100%;
+            background: #8BC34A;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .btn-view-menu:hover {
+            background: #689F38;
+        }
+
+        /* Menu Page */
+        .menu-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #8BC34A;
+        }
+
+        .menu-title {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+        }
+
+        .menu-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+        }
+
+        .category-btn.active {
+            background: #8BC34A;
+            color: white;
+            border-color: #8BC34A;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .item-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2d2d2d;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            color: #8BC34A;
+            font-weight: bold;
+        }
+
+        .item-details {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .add-to-cart-btn {
+            background: #8BC34A;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 600;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            z-index: 100;
+            display: none;
+        }
+
+        .cart-section.active {
+            display: block;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cart-items {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cart-item-name {
+            flex: 1;
+        }
+
+        .cart-item-quantity {
+            margin: 0 1rem;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .clear-cart-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .place-order-btn {
+            flex: 1;
+            background: #8BC34A;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 600;
+        }
+
+        /* Delivery Options */
+        .delivery-options {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .delivery-title {
+            font-size: 2rem;
+            color: #2d2d2d;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .delivery-option {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delivery-option:hover {
+            border-color: #8BC34A;
+            background: #f0f8e8;
+        }
+
+        .delivery-option.selected {
+            border-color: #8BC34A;
+            background: #e8f5e8;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .option-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d2d2d;
+        }
+
+        .option-price {
+            font-size: 1.3rem;
+            color: #8BC34A;
+            font-weight: bold;
+        }
+
+        .option-description {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .address-form {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .pickup-info {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .info-item {
+            margin-bottom: 1rem;
+        }
+
+        .info-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .payment-title {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+            margin-bottom: 2rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #8BC34A;
+            background: #f0f8e8;
+        }
+
+        .payment-option.selected {
+            border-color: #8BC34A;
+            background: #e8f5e8;
+        }
+
+        .payment-option-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d2d2d;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-option-description {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Order Status */
+        .order-status {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .status-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-title {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+            margin-bottom: 1rem;
+        }
+
+        .status-message {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .status-details {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .continue-btn {
+            background: #8BC34A;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 600;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .timer-title {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+            margin-bottom: 2rem;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #8BC34A;
+            margin-bottom: 2rem;
+            font-family: monospace;
+        }
+
+        .timer-message {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #2d2d2d;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s;
+            z-index: 1000;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* City Selection */
+        .city-selection {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .city-title {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+            margin-bottom: 2rem;
+        }
+
+        .city-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .city-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .city-option {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .city-option:hover {
+            border-color: #8BC34A;
+            background: #f0f8e8;
+        }
+
+        .city-option.selected {
+            border-color: #8BC34A;
+            background: #e8f5e8;
+        }
+
+        .city-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .city-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d2d2d;
+        }
+
+        .city-cooks {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-left h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .cooks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-item {
+                display: none;
+            }
+
+            .city-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen">
+        <div class="splash-logo">🍽️</div>
+        <h1 class="splash-title">HomeBite</h1>
+        <p class="splash-welcome">Welcome to Fresh Food Delivery</p>
+        <p class="splash-subtitle">Connecting you with homemade meals cooked with love and care</p>
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo" onclick="showPage('home')">🍽️ HomeBite</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('cooks')">Order Food</a></li>
+                    <li><a onclick="showPage('nutrition')">Nutrition Info</a></li>
+                    <li><a onclick="showPage('about')">About Us</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <section class="hero">
+                <div class="hero-left">
+                    <h1>Get Homemade Meals Near You</h1>
+                    <p class="hero-subtitle">Enjoy the food of home made with love and care by our verified home cooks</p>
+                    <div class="hero-quote">
+                        "There is no love sincerer than the love of food. A homemade meal carries the warmth of the hands that prepared it and the love that went into every ingredient."
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showPage('cooks')">Order Now</button>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="floating-item item-1">🥦</div>
+                    <div class="floating-item item-2">🍅</div>
+                    <div class="floating-item item-3">🥬</div>
+                    <div class="floating-item item-4">🥕</div>
+                    <div class="floating-item item-5">🥒</div>
+                    <div class="hero-image-container">
+                        <div class="hero-slideshow">
+                            <div class="hero-slide active" style="background-image: url('https://wallpapers.com/images/hd/traditional-thali-platter-indian-food-7ppdmw8bs4n1f36j.jpg')"></div>
+                            <div class="hero-slide" style="background-image: url('https://png.pngtree.com/thumb_back/fw800/background/20240424/pngtree-assorted-indian-food-in-group-image_15719699.jpg')"></div>
+                            <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?cs=srgb&dl=pexels-marvin-ozz-2474661.jpg&fm=jpg')"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Nutrition Page -->
+        <div id="nutrition-page" class="page">
+            <section class="nutrition-section">
+                <h2 class="section-title">Nutrition Information</h2>
+                <div class="nutrition-grid">
+                    <div class="nutrition-card">
+                        <h3 class="nutrition-title">Calorie Guide</h3>
+                        <div class="nutrition-item">
+                            <h4>Light Meal (300-400 calories)</h4>
+                            <p>Perfect for a light lunch or dinner. Includes 2 chapatis with vegetable curry or a small bowl of rice with dal.</p>
+                        </div>
+                        <div class="nutrition-item">
+                            <h4>Standard Meal (500-600 calories)</h4>
+                            <p>A balanced meal with 3 chapatis, vegetable curry, dal, and a small portion of rice.</p>
+                        </div>
+                        <div class="nutrition-item">
+                            <h4>Hearty Meal (700-800 calories)</h4>
+                            <p>A complete meal with 4 chapatis, two vegetable dishes, dal, rice, and salad.</p>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <h3 class="nutrition-title">Ideal Meal Combinations</h3>
+                        <div class="nutrition-item">
+                            <h4>For Weight Management</h4>
+                            <p>2 chapatis + mixed vegetable curry + dal + salad (approx. 450 calories)</p>
+                        </div>
+                        <div class="nutrition-item">
+                            <h4>Balanced Nutrition</h4>
+                            <p>3 chapatis + palak paneer + dal + rice + salad (approx. 650 calories)</p>
+                        </div>
+                        <div class="nutrition-item">
+                            <h4>Protein Rich</h4>
+                            <p>Chicken curry + 2 chapatis + rice + salad (approx. 600 calories)</p>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <h3 class="nutrition-title">Health Benefits</h3>
+                        <div class="nutrition-item">
+                            <h4>Homemade Advantage</h4>
+                            <p>Our home-cooked meals use fresh ingredients, less oil, and no preservatives.</p>
+                        </div>
+                        <div class="nutrition-item">
+                            <h4>Balanced Nutrition</h4>
+                            <p>Each meal provides a good balance of carbohydrates, proteins, and essential nutrients.</p>
+                        </div>
+                        <div class="nutrition-item">
+                            <h4>Customizable</h4>
+                            <p>You can customize your meal based on your dietary preferences and requirements.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- City Selection Page -->
+        <div id="city-page" class="page">
+            <section class="city-selection">
+                <h2 class="city-title">Select Your City</h2>
+                <p class="city-subtitle">Choose your location to find verified home cooks near you</p>
+                <div class="city-options" id="city-options">
+                    <!-- City options will be dynamically loaded here -->
+                </div>
+                <button class="btn-primary" onclick="confirmCity()">Confirm Location</button>
+            </section>
+        </div>
+
+        <!-- Cooks Page -->
+        <div id="cooks-page" class="page">
+            <section class="cooks-section">
+                <h2 class="section-title">🛡️ Our Verified Home Cooks in <span id="current-city">Pune</span></h2>
+                <div class="cooks-grid" id="cooks-container">
+                    <!-- Cooks will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Menu Page -->
+        <div id="menu-page" class="page">
+            <section class="menu-section">
+                <div class="menu-header">
+                    <button class="back-btn" onclick="showPage('cooks')">←</button>
+                    <h2 class="menu-title" id="menu-cook-name">Menu</h2>
+                </div>
+                <div class="menu-categories" id="menu-categories">
+                    <!-- Categories will be dynamically loaded here -->
+                </div>
+                <div class="menu-items" id="menu-items">
+                    <!-- Menu items will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Delivery Options Page -->
+        <div id="delivery-page" class="page">
+            <section class="delivery-options">
+                <h2 class="delivery-title">Choose Delivery Option</h2>
+                <div class="delivery-option" onclick="selectDeliveryOption('delivery')">
+                    <div class="option-header">
+                        <h3 class="option-title">🚚 Delivery at Your Place</h3>
+                        <span class="option-price">₹30</span>
+                    </div>
+                    <p class="option-description">Get your food delivered right to your doorstep</p>
+                    <div class="address-form" id="delivery-form">
+                        <div class="form-group">
+                            <label>Flat/House Number</label>
+                            <input type="text" placeholder="Enter your flat/house number">
+                        </div>
+                        <div class="form-group">
+                            <label>Street/Lane</label>
+                            <input type="text" placeholder="Enter your street/lane">
+                        </div>
+                        <div class="form-group">
+                            <label>Landmark</label>
+                            <input type="text" placeholder="Enter nearby landmark">
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Instructions</label>
+                            <textarea placeholder="Any special delivery instructions"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="delivery-option" onclick="selectDeliveryOption('pickup')">
+                    <div class="option-header">
+                        <h3 class="option-title">🏠 Pickup from Cook</h3>
+                        <span class="option-price">Free</span>
+                    </div>
+                    <p class="option-description">Pick up your food directly from the cook's location</p>
+                    <div class="pickup-info" id="pickup-info">
+                        <div class="info-item">
+                            <div class="info-label">Cook's Address:</div>
+                            <div id="cook-address">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Contact Number:</div>
+                            <div id="cook-phone">Loading...</div>
+                        </div>
+                        <button class="whatsapp-btn" onclick="contactOnWhatsApp()">
+                            📱 Contact on WhatsApp
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 2rem;" onclick="showPaymentOptions()">Proceed to Payment</button>
+            </section>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="payment-page" class="page">
+            <section class="payment-section">
+                <h2 class="payment-title">Choose Payment Method</h2>
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPaymentOption('qr')">
+                        <h3 class="payment-option-title">QR Code Payment</h3>
+                        <p class="payment-option-description">Scan the QR code to pay instantly</p>
+                        <img src="qr.jpg.png" alt="QR Code" style="width:150px;height:150px;">
+                        <div class="qr-code" id="qr-code">
+                            QR Code
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPaymentOption('cod')">
+                        <h3 class="payment-option-title">Cash on Delivery</h3>
+                        <p class="payment-option-description">Pay when you receive your order</p>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%;" onclick="confirmOrder()">Confirm Order</button>
+            </section>
+        </div>
+
+        <!-- Order Status Page -->
+        <div id="order-status-page" class="page">
+            <section class="order-status">
+                <div class="status-icon" id="status-icon">⏳</div>
+                <h2 class="status-title" id="status-title">Your Order is Confirmed</h2>
+                <p class="status-message" id="status-message">Your food will be prepared shortly. We'll notify you when it's ready.</p>
+                <div class="status-details" id="status-details">
+                    <!-- Order details will be dynamically loaded here -->
+                </div>
+                <button class="continue-btn" onclick="startFoodPreparation()">Start Food Preparation</button>
+            </section>
+        </div>
+
+        <!-- Timer Page -->
+        <div id="timer-page" class="page">
+            <section class="timer-section">
+                <div class="status-icon" id="timer-icon">⏳</div>
+                <h2 class="timer-title">Your Food is Being Prepared</h2>
+                <div class="timer-display" id="timer-display">15:00</div>
+                <p class="timer-message" id="timer-message">Your food will be ready in approximately 15 minutes. You can pick it up at the cook's location.</p>
+            </section>
+        </div>
+
+        <!-- Food Ready Page -->
+        <div id="food-ready-page" class="page">
+            <section class="order-status">
+                <div class="status-icon">✅</div>
+                <h2 class="status-title">Your Food is Ready!</h2>
+                <p class="status-message">Your delicious homemade meal is ready for pickup. Thank you for choosing HomeBite!</p>
+                <button class="continue-btn" onclick="showPage('home')">Continue Browsing</button>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page">
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Our Story</h2>
+                    <p>
+                        We are just a group of college students, trying to navigate through the chaos of assignments, late-night study sessions, and endless exams. Away from home, away from our families, we found ourselves longing for something we took for granted - home-cooked meals.
+                    </p>
+                    <p>
+                        The hostel mess food was never quite right. Restaurant meals were expensive and often unhealthy. We missed the warmth of food cooked with love, the kind our mothers and grandmothers made. That's when we realized we weren't alone in this struggle.
+                    </p>
+                    <div class="about-highlight">
+                        "We started HomeBite not as a business, but as a solution to our own problem. We needed this app, and we knew thousands of other students needed it too."
+                    </div>
+                    <p>
+                        We found amazing home cooks in our neighborhoods - aunties and home chefs who cook with the same love and care as our families. They needed a platform to reach students like us, and we needed access to their incredible, homely food.
+                    </p>
+                    <p>
+                        HomeBite was built out of necessity, out of homesickness, and out of the simple desire to eat good, healthy, home-cooked food. This is our dream project, built between classes and assignment deadlines, powered by the memories of home and the hope of bringing that warmth to every student who feels the same way we do.
+                    </p>
+                    <p style="text-align: center; margin-top: 2rem; font-weight: bold; font-size: 1.4rem;">
+                        Because everyone deserves to feel at home, even when they're far away.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cart Section -->
+        <div class="cart-section" id="cart-section">
+            <div class="cart-header">
+                <h3 class="cart-title">Your Cart</h3>
+                <button class="close-cart-btn" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be dynamically loaded here -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <div class="cart-actions">
+                <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+                <button class="place-order-btn" onclick="showDeliveryOptions()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Complete cook data with multiple cities
+        const cooksData = [
+            // Pune cooks
+            {
+                "name": "Meena Devi",
+                "location": "PCMC Pune",
+                "verified": true,
+                "profileImage": "/images/meena.jpg",
+                "hygieneScore": 91,
+                "phone": "+91 98765 43210",
+                "address": "Sector 15, Nigdi, PCMC, Pune - 411044",
+                "city": "Pune",
+                "description": "Meena Aunty has been cooking for over 15 years. Specializes in traditional Maharashtrian cuisine. Her food tastes just like home!",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Chapati with Sabzi", "price": 40, "portion": "2 pieces", "calories": 300},
+                        {"name": "3 Chapati with Dal", "price": 50, "portion": "3 pieces", "calories": 400}
+                    ],
+                    "Rice": [
+                        {"name": "Steamed Rice with Dal", "price": 60, "portion": "1 plate", "calories": 350},
+                        {"name": "Jeera Rice with Curry", "price": 70, "portion": "1 plate", "calories": 400}
+                    ],
+                    "Veg": [
+                        {"name": "Aloo Palak", "price": 80, "portion": "1 serving", "calories": 250},
+                        {"name": "Paneer Bhurji", "price": 110, "portion": "1 serving", "calories": 300},
+                        {"name": "Mix Veg Curry", "price": 90, "portion": "1 serving", "calories": 200}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Chicken Curry", "price": 150, "portion": "1 serving", "calories": 450},
+                        {"name": "Egg Curry", "price": 100, "portion": "1 serving", "calories": 300}
+                    ]
+                },
+                "createdAt": "2025-10-05T10:25:00Z"
+            },
+            {
+                "name": "Kavita Bai",
+                "location": "PCMC Pune",
+                "verified": true,
+                "profileImage": "/images/kavita.jpg",
+                "hygieneScore": 94,
+                "phone": "+91 98765 43211",
+                "address": "Sector 21, Akurdi, PCMC, Pune - 411035",
+                "city": "Pune",
+                "description": "Kavita Aunty is known for her delicious North Indian dishes. She uses fresh ingredients and traditional recipes.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Tawa Roti with Sabzi", "price": 45, "portion": "2 pieces", "calories": 320},
+                        {"name": "3 Phulka with Dal", "price": 55, "portion": "3 pieces", "calories": 420}
+                    ],
+                    "Rice": [
+                        {"name": "Plain Rice with Rajma", "price": 70, "portion": "1 plate", "calories": 380},
+                        {"name": "Lemon Rice", "price": 65, "portion": "1 plate", "calories": 350}
+                    ],
+                    "Veg": [
+                        {"name": "Mixed Veg Sabzi", "price": 80, "portion": "1 serving", "calories": 250},
+                        {"name": "Paneer Masala", "price": 120, "portion": "1 serving", "calories": 350},
+                        {"name": "Baingan Bharta", "price": 85, "portion": "1 serving", "calories": 220}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Egg Curry", "price": 90, "portion": "1 serving", "calories": 250},
+                        {"name": "Chicken Masala", "price": 150, "portion": "1 serving", "calories": 450}
+                    ]
+                },
+                "createdAt": "2025-10-05T10:30:00Z"
+            },
+            {
+                "name": "Sunita Sharma",
+                "location": "Kothrud Pune",
+                "verified": true,
+                "profileImage": "/images/sunita.jpg",
+                "hygieneScore": 89,
+                "phone": "+91 98765 43212",
+                "address": "Kothrud, Near Karishma Society, Pune - 411038",
+                "city": "Pune",
+                "description": "Sunita Aunty specializes in healthy and nutritious meals. Perfect for students and working professionals.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Whole Wheat Roti", "price": 35, "portion": "2 pieces", "calories": 280},
+                        {"name": "3 Missi Roti with Sabzi", "price": 60, "portion": "3 pieces", "calories": 380}
+                    ],
+                    "Rice": [
+                        {"name": "Brown Rice with Dal", "price": 65, "portion": "1 plate", "calories": 320},
+                        {"name": "Vegetable Pulao", "price": 80, "portion": "1 plate", "calories": 400}
+                    ],
+                    "Veg": [
+                        {"name": "Lauki Sabzi", "price": 70, "portion": "1 serving", "calories": 180},
+                        {"name": "Bhindi Masala", "price": 85, "portion": "1 serving", "calories": 200},
+                        {"name": "Dal Tadka", "price": 60, "portion": "1 serving", "calories": 220}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Chicken Korma", "price": 160, "portion": "1 serving", "calories": 480},
+                        {"name": "Fish Curry", "price": 140, "portion": "1 serving", "calories": 350}
+                    ]
+                },
+                "createdAt": "2025-10-05T10:35:00Z"
+            },
+            {
+                "name": "Rekha Patil",
+                "location": "Hadapsar Pune",
+                "verified": true,
+                "profileImage": "/images/rekha.jpg",
+                "hygieneScore": 92,
+                "phone": "+91 98765 43213",
+                "address": "Hadapsar, Near Magarpatta City, Pune - 411028",
+                "city": "Pune",
+                "description": "Rekha Aunty's kitchen is always filled with aromatic spices. She makes authentic Maharashtrian delicacies.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Bhakri with Thecha", "price": 50, "portion": "2 pieces", "calories": 350},
+                        {"name": "3 Jowar Roti with Sabzi", "price": 65, "portion": "3 pieces", "calories": 400}
+                    ],
+                    "Rice": [
+                        {"name": "Masale Bhaat", "price": 90, "portion": "1 plate", "calories": 450},
+                        {"name": "Varan Bhaat", "price": 60, "portion": "1 plate", "calories": 350}
+                    ],
+                    "Veg": [
+                        {"name": "Bharli Vangi", "price": 95, "portion": "1 serving", "calories": 280},
+                        {"name": "Pithla Bhakri", "price": 70, "portion": "1 serving", "calories": 320},
+                        {"name": "Zunka", "price": 55, "portion": "1 serving", "calories": 200}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Pandhra Rassa", "price": 140, "portion": "1 serving", "calories": 380},
+                        {"name": "Tambda Rassa", "price": 150, "portion": "1 serving", "calories": 400}
+                    ]
+                },
+                "createdAt": "2025-10-05T10:40:00Z"
+            },
+            {
+                "name": "Anjali Deshpande",
+                "location": "Baner Pune",
+                "verified": true,
+                "profileImage": "/images/anjali.jpg",
+                "hygieneScore": 90,
+                "phone": "+91 98765 43214",
+                "address": "Baner, Near Balewadi Stadium, Pune - 411045",
+                "city": "Pune",
+                "description": "Anjali Aunty creates fusion dishes combining traditional recipes with modern cooking techniques.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Multigrain Roti", "price": 45, "portion": "2 pieces", "calories": 300},
+                        {"name": "3 Butter Naan", "price": 90, "portion": "3 pieces", "calories": 500}
+                    ],
+                    "Rice": [
+                        {"name": "Vegetable Biryani", "price": 120, "portion": "1 plate", "calories": 450},
+                        {"name": "Kashmiri Pulao", "price": 110, "portion": "1 plate", "calories": 420}
+                    ],
+                    "Veg": [
+                        {"name": "Palak Paneer", "price": 130, "portion": "1 serving", "calories": 350},
+                        {"name": "Mushroom Masala", "price": 110, "portion": "1 serving", "calories": 280},
+                        {"name": "Vegetable Kofta", "price": 120, "portion": "1 serving", "calories": 320}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Butter Chicken", "price": 180, "portion": "1 serving", "calories": 550},
+                        {"name": "Mutton Rogan Josh", "price": 220, "portion": "1 serving", "calories": 600}
+                    ]
+                },
+                "createdAt": "2025-10-05T10:45:00Z"
+            },
+            // Mumbai cooks
+            {
+                "name": "Priya Sharma",
+                "location": "Andheri Mumbai",
+                "verified": true,
+                "profileImage": "/images/priya.jpg",
+                "hygieneScore": 92,
+                "phone": "+91 98765 43230",
+                "address": "Andheri West, Near Station, Mumbai - 400058",
+                "city": "Mumbai",
+                "description": "Priya Aunty brings the authentic taste of Mumbai street food to your doorstep with homemade hygiene.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Pav with Bhaji", "price": 60, "portion": "2 pieces", "calories": 350},
+                        {"name": "3 Roti with Sabzi", "price": 50, "portion": "3 pieces", "calories": 400}
+                    ],
+                    "Rice": [
+                        {"name": "Veg Biryani", "price": 140, "portion": "1 plate", "calories": 450},
+                        {"name": "Jeera Rice with Curry", "price": 80, "portion": "1 plate", "calories": 380}
+                    ],
+                    "Veg": [
+                        {"name": "Pav Bhaji", "price": 120, "portion": "1 serving", "calories": 400},
+                        {"name": "Misal Pav", "price": 100, "portion": "1 serving", "calories": 350},
+                        {"name": "Sabudana Khichdi", "price": 80, "portion": "1 serving", "calories": 300}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Chicken Kolhapuri", "price": 180, "portion": "1 serving", "calories": 500},
+                        {"name": "Fish Fry", "price": 150, "portion": "2 pieces", "calories": 350}
+                    ]
+                },
+                "createdAt": "2025-10-05T11:00:00Z"
+            },
+            {
+                "name": "Sunita Patil",
+                "location": "Bandra Mumbai",
+                "verified": true,
+                "profileImage": "/images/sunita.jpg",
+                "hygieneScore": 90,
+                "phone": "+91 98765 43231",
+                "address": "Bandra West, Near Linking Road, Mumbai - 400050",
+                "city": "Mumbai",
+                "description": "Sunita Aunty specializes in coastal cuisine with authentic Konkan flavors that remind you of home.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Neer Dosa", "price": 70, "portion": "2 pieces", "calories": 280},
+                        {"name": "3 Roti with Fish Curry", "price": 90, "portion": "3 pieces", "calories": 450}
+                    ],
+                    "Rice": [
+                        {"name": "Jeera Rice + Dal", "price": 110, "portion": "1 plate", "calories": 400},
+                        {"name": "Coconut Rice", "price": 100, "portion": "1 plate", "calories": 380}
+                    ],
+                    "Veg": [
+                        {"name": "Aloo Gobi", "price": 85, "portion": "1 serving", "calories": 250},
+                        {"name": "Vegetable Stew", "price": 95, "portion": "1 serving", "calories": 220},
+                        {"name": "Beans Porial", "price": 75, "portion": "1 serving", "calories": 180}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Fish Curry", "price": 200, "portion": "1 serving", "calories": 450},
+                        {"name": "Chicken Xacuti", "price": 190, "portion": "1 serving", "calories": 480}
+                    ]
+                },
+                "createdAt": "2025-10-05T11:05:00Z"
+            },
+            // Delhi cooks
+            {
+                "name": "Rekha Gupta",
+                "location": "Connaught Place Delhi",
+                "verified": true,
+                "profileImage": "/images/rekha.jpg",
+                "hygieneScore": 93,
+                "phone": "+91 98765 43240",
+                "address": "Connaught Place, Central Delhi, Delhi - 110001",
+                "city": "Delhi",
+                "description": "Rekha Aunty brings the authentic taste of Delhi's street food with homemade hygiene and love.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Paratha with Curd", "price": 80, "portion": "2 pieces", "calories": 450},
+                        {"name": "3 Tandoori Roti", "price": 60, "portion": "3 pieces", "calories": 400}
+                    ],
+                    "Rice": [
+                        {"name": "Veg Pulao", "price": 110, "portion": "1 plate", "calories": 400},
+                        {"name": "Zeera Rice with Dal", "price": 90, "portion": "1 plate", "calories": 350}
+                    ],
+                    "Veg": [
+                        {"name": "Chole Bhature", "price": 120, "portion": "2 pieces", "calories": 500},
+                        {"name": "Rajma Chawal", "price": 100, "portion": "1 serving", "calories": 400},
+                        {"name": "Kadhi Pakora", "price": 90, "portion": "1 serving", "calories": 350}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Butter Chicken", "price": 200, "portion": "1 serving", "calories": 550},
+                        {"name": "Mutton Curry", "price": 220, "portion": "1 serving", "calories": 600}
+                    ]
+                },
+                "createdAt": "2025-10-05T11:10:00Z"
+            },
+            // Bangalore cooks
+            {
+                "name": "Lakshmi Reddy",
+                "location": "Koramangala Bangalore",
+                "verified": true,
+                "profileImage": "/images/lakshmi.jpg",
+                "hygieneScore": 94,
+                "phone": "+91 98765 43250",
+                "address": "Koramangala 5th Block, Bangalore - 560034",
+                "city": "Bangalore",
+                "description": "Lakshmi Aunty specializes in authentic South Indian cuisine with traditional recipes passed down through generations.",
+                "meals": {
+                    "Chapati": [
+                        {"name": "2 Chapati with Curry", "price": 50, "portion": "2 pieces", "calories": 320},
+                        {"name": "3 Akki Roti", "price": 70, "portion": "3 pieces", "calories": 380}
+                    ],
+                    "Rice": [
+                        {"name": "Bisi Bele Bath", "price": 90, "portion": "1 plate", "calories": 400},
+                        {"name": "Puliyogare", "price": 85, "portion": "1 plate", "calories": 380}
+                    ],
+                    "Veg": [
+                        {"name": "Masala Dosa", "price": 70, "portion": "1 piece", "calories": 300},
+                        {"name": "Idli Sambar", "price": 60, "portion": "2 pieces", "calories": 250},
+                        {"name": "Vada Curry", "price": 80, "portion": "2 pieces", "calories": 320}
+                    ],
+                    "Non-Veg": [
+                        {"name": "Chicken Curry", "price": 160, "portion": "1 serving", "calories": 450},
+                        {"name": "Fish Curry", "price": 150, "portion": "1 serving", "calories": 380}
+                    ]
+                },
+                "createdAt": "2025-10-05T11:20:00Z"
+            }
+        ];
+
+        // Available cities with cook counts and images
+        const availableCities = [
+            { 
+                name: "Pune", 
+                icon: "🏙️", 
+                cooks: cooksData.filter(cook => cook.city === "Pune").length,
+                image: "https://tse3.mm.bing.net/th/id/OIP.8xjn18svR1Fx4a03kk9yPQAAAA?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"
+            },
+            { 
+                name: "Mumbai", 
+                icon: "🌊", 
+                cooks: cooksData.filter(cook => cook.city === "Mumbai").length,
+                image: "https://www.andbeyond.com/wp-content/uploads/sites/5/Chhatrapati-Shivaji-Terminus-railway-station-mumbai.jpg"
+            },
+            { 
+                name: "Delhi", 
+                icon: "🏛️", 
+                cooks: cooksData.filter(cook => cook.city === "Delhi").length,
+                image: "https://tse3.mm.bing.net/th/id/OIP.r4Z_xHDU-NWGYB6MwPzS1gHaFj?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"
+            },
+            { 
+                name: "Bangalore", 
+                icon: "🌳", 
+                cooks: cooksData.filter(cook => cook.city === "Bangalore").length,
+                image: "https://wallpapercave.com/wp/wp7537467.jpg"
+            }
+        ];
+
+        // Global variables
+        let currentCook = null;
+        let cart = [];
+        let currentCategory = 'Chapati';
+        let selectedDeliveryOption = null;
+        let selectedCity = null;
+        let selectedPaymentOption = null;
+        let timerInterval = null;
+
+        // Page navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName + '-page').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pageName === 'cooks') {
+                loadCooks();
+            }
+        }
+
+        // Slideshow functionality
+        function startSlideshow() {
+            const slides = document.querySelectorAll('.hero-slide');
+            let currentSlide = 0;
+            
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 4000);
+        }
+
+        // Load city selection
+        function loadCitySelection() {
+            const cityOptionsContainer = document.getElementById('city-options');
+            cityOptionsContainer.innerHTML = '';
+
+            availableCities.forEach(city => {
+                const cityOption = document.createElement('div');
+                cityOption.className = 'city-option';
+                cityOption.onclick = () => selectCity(city.name);
+                cityOption.style.backgroundImage = `url('${city.image}')`;
+                cityOption.style.backgroundSize = 'cover';
+                cityOption.style.backgroundPosition = 'center';
+                cityOption.style.color = 'white';
+                cityOption.style.textShadow = '2px 2px 4px rgba(0,0,0,0.7)';
+
+                cityOption.innerHTML = `
+                    <div class="city-icon">${city.icon}</div>
+                    <div class="city-name">${city.name}</div>
+                    <div class="city-cooks">${city.cooks} verified cooks</div>
+                `;
+
+                cityOptionsContainer.appendChild(cityOption);
+            });
+        }
+
+        // Select city
+        function selectCity(cityName) {
+            selectedCity = cityName;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.city-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Confirm city selection
+        function confirmCity() {
+            if (!selectedCity) {
+                showToast('Please select a city');
+                return;
+            }
+
+            document.getElementById('current-city').textContent = selectedCity;
+            showPage('cooks');
+            showToast(`Welcome to HomeBite ${selectedCity}!`);
+        }
+
+        // Load cooks for selected city
+        function loadCooks() {
+            const cooksContainer = document.getElementById('cooks-container');
+            cooksContainer.innerHTML = '';
+
+            const cityCooks = cooksData.filter(cook => cook.city === selectedCity);
+
+            if (cityCooks.length === 0) {
+                cooksContainer.innerHTML = `
+                    <div style="text-align: center; grid-column: 1/-1; padding: 3rem;">
+                        <h3 style="font-size: 1.8rem; color: #666; margin-bottom: 1rem;">No cooks available in ${selectedCity} yet</h3>
+                        <p style="font-size: 1.2rem; color: #888;">We're working on expanding to your city. Check back soon!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cityCooks.forEach(cook => {
+                const cookCard = document.createElement('div');
+                cookCard.className = 'cook-card';
+                cookCard.onclick = () => showCookMenu(cook);
+
+                cookCard.innerHTML = `
+                    <div class="cook-icon">👩‍🍳</div>
+                    <h3 class="cook-name">${cook.name} <span class="verified">✓</span></h3>
+                    <p class="cook-location">📍 ${cook.location}</p>
+                    <p class="cook-specialty">Hygiene Score: ${cook.hygieneScore}%</p>
+                    <p class="cook-description">${cook.description}</p>
+                    <button class="btn-view-menu">View Menu</button>
+                `;
+
+                cooksContainer.appendChild(cookCard);
+            });
+        }
+
+        // Show cook menu
+        function showCookMenu(cook) {
+            currentCook = cook;
+            document.getElementById('menu-cook-name').textContent = `${cook.name}'s Menu`;
+            
+            // Load categories
+            const categoriesContainer = document.getElementById('menu-categories');
+            categoriesContainer.innerHTML = '';
+            
+            Object.keys(cook.meals).forEach(category => {
+                const categoryBtn = document.createElement('button');
+                categoryBtn.className = `category-btn ${category === currentCategory ? 'active' : ''}`;
+                categoryBtn.textContent = category;
+                categoryBtn.onclick = () => {
+                    currentCategory = category;
+                    loadMenuItems(cook, category);
+                    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                    categoryBtn.classList.add('active');
+                };
+                categoriesContainer.appendChild(categoryBtn);
+            });
+            
+            // Load initial menu items
+            loadMenuItems(cook, currentCategory);
+            
+            showPage('menu');
+        }
+
+        // Load menu items
+        function loadMenuItems(cook, category) {
+            const menuItemsContainer = document.getElementById('menu-items');
+            menuItemsContainer.innerHTML = '';
+            
+            if (cook.meals[category]) {
+                cook.meals[category].forEach(item => {
+                    const menuItem = document.createElement('div');
+                    menuItem.className = 'menu-item';
+                    
+                    menuItem.innerHTML = `
+                        <div class="item-header">
+                            <h3 class="item-name">${item.name}</h3>
+                            <span class="item-price">₹${item.price}</span>
+                        </div>
+                        <p class="item-details">${item.portion} • ${item.calories} calories</p>
+                        <div class="item-actions">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity('${item.name}')">-</button>
+                                <span class="quantity" id="quantity-${item.name}">0</span>
+                                <button class="quantity-btn" onclick="increaseQuantity('${item.name}')">+</button>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('${item.name}', ${item.price})">Add to Cart</button>
+                        </div>
+                    `;
+                    
+                    menuItemsContainer.appendChild(menuItem);
+                });
+            }
+        }
+
+        // Cart functionality
+        function addToCart(itemName, price) {
+            const existingItem = cart.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showToast(`${itemName} added to cart!`);
+        }
+
+        function increaseQuantity(itemName) {
+            const quantityElement = document.getElementById(`quantity-${itemName}`);
+            let quantity = parseInt(quantityElement.textContent);
+            quantityElement.textContent = quantity + 1;
+        }
+
+        function decreaseQuantity(itemName) {
+            const quantityElement = document.getElementById(`quantity-${itemName}`);
+            let quantity = parseInt(quantityElement.textContent);
+            if (quantity > 0) {
+                quantityElement.textContent = quantity - 1;
+            }
+        }
+
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            
+            cartItemsContainer.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                
+                cartItem.innerHTML = `
+                    <span class="cart-item-name">${item.name}</span>
+                    <span class="cart-item-quantity">x${item.quantity}</span>
+                    <span class="cart-item-price">₹${itemTotal}</span>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            cartTotalElement.textContent = `₹${total}`;
+            
+            // Show cart if it has items
+            if (cart.length > 0) {
+                document.getElementById('cart-section').classList.add('active');
+            }
+        }
+
+        function toggleCart() {
+            const cartSection = document.getElementById('cart-section');
+            cartSection.classList.toggle('active');
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCart();
+            showToast('Cart cleared!');
+        }
+
+        function showDeliveryOptions() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            
+            // Update cook info for pickup
+            if (currentCook) {
+                document.getElementById('cook-address').textContent = currentCook.address;
+                document.getElementById('cook-phone').textContent = currentCook.phone;
+            }
+            
+            showPage('delivery');
+        }
+
+        function selectDeliveryOption(option) {
+            selectedDeliveryOption = option;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.delivery-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+            
+            // Show/hide forms
+            if (option === 'delivery') {
+                document.getElementById('delivery-form').style.display = 'block';
+                document.getElementById('pickup-info').style.display = 'none';
+            } else {
+                document.getElementById('delivery-form').style.display = 'none';
+                document.getElementById('pickup-info').style.display = 'block';
+            }
+        }
+
+        function contactOnWhatsApp() {
+            if (currentCook) {
+                const message = `Hello ${currentCook.name}, I would like to know more about your food and pickup details.`;
+                const url = `https://wa.me/${currentCook.phone.replace('+', '')}?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank');
+            }
+        }
+
+        function showPaymentOptions() {
+            if (!selectedDeliveryOption) {
+                showToast('Please select a delivery option');
+                return;
+            }
+            showPage('payment');
+        }
+
+        function selectPaymentOption(option) {
+            selectedPaymentOption = option;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.payment-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+        }
+
+        function confirmOrder() {
+            if (!selectedPaymentOption) {
+                showToast('Please select a payment option');
+                return;
+            }
+            
+            // Calculate total
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+            });
+            
+            // Add delivery fee if applicable
+            const deliveryFee = selectedDeliveryOption === 'delivery' ? 30 : 0;
+            const finalTotal = total + deliveryFee;
+            
+            // Update order status page
+            document.getElementById('status-icon').textContent = '✅';
+            document.getElementById('status-title').textContent = 'Order Confirmed!';
+            document.getElementById('status-message').textContent = `Thank you for your order! ${selectedPaymentOption === 'qr' ? 'Please complete the QR payment to start food preparation.' : 'Your order will be prepared and you can pay when you receive it.'}`;
+            
+            const statusDetails = document.getElementById('status-details');
+            statusDetails.innerHTML = '';
+            
+            // Add order items
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                const statusItem = document.createElement('div');
+                statusItem.className = 'status-item';
+                statusItem.innerHTML = `
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>₹${itemTotal}</span>
+                `;
+                statusDetails.appendChild(statusItem);
+            });
+            
+            // Add delivery fee and total
+            if (deliveryFee > 0) {
+                const deliveryItem = document.createElement('div');
+                deliveryItem.className = 'status-item';
+                deliveryItem.innerHTML = `
+                    <span>Delivery Fee</span>
+                    <span>₹${deliveryFee}</span>
+                `;
+                statusDetails.appendChild(deliveryItem);
+            }
+            
+            const totalItem = document.createElement('div');
+            totalItem.className = 'status-total';
+            totalItem.innerHTML = `
+                <span>Total</span>
+                <span>₹${finalTotal}</span>
+            `;
+            statusDetails.appendChild(totalItem);
+            
+            // Show order status page
+            showPage('order-status');
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+        }
+
+        function startFoodPreparation() {
+            showPage('timer');
+            startTimer();
+        }
+
+        // Timer functionality
+        function startTimer() {
+            let timeLeft = 15 * 60; // 15 minutes in seconds
+            const timerDisplay = document.getElementById('timer-display');
+            const timerMessage = document.getElementById('timer-message');
+            const timerIcon = document.getElementById('timer-icon');
+            
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Update timer every second
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Update message based on time left
+                if (timeLeft <= 5 * 60) { // 5 minutes left
+                    timerMessage.textContent = "Your food will be ready soon! Get ready to pick it up.";
+                } else if (timeLeft <= 10 * 60) { // 10 minutes left
+                    timerMessage.textContent = "Your food is being prepared. It will be ready in approximately 10 minutes.";
+                }
+                
+                // When timer reaches 0
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "00:00";
+                    timerIcon.textContent = "✅";
+                    timerMessage.textContent = "Your food is ready! You can now pick it up from the cook's location.";
+                    
+                    // Show food ready page after 2 seconds
+                    setTimeout(() => {
+                        showPage('food-ready');
+                    }, 2000);
+                }
+                
+                timeLeft--;
+            }, 1000);
+        }
+
+        // Toast functionality
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCitySelection();
+            startSlideshow();
+            // Auto-select first city and show cooks
+            selectedCity = availableCities[0].name;
+            document.getElementById('current-city').textContent = selectedCity;
+        });
+    </script>
+</body>
+</html>
